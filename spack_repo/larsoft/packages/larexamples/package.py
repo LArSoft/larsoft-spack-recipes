@@ -36,6 +36,7 @@ class Larexamples(CMakePackage, FnalGithubPackage):
     version("10.01.02", sha256="97836a4d2a365fea284779b406ad46bfb929d58b0ce33c377c84c21b926e4106")
     version("10.01.01", sha256="7802b1b7a130a0fd41b4c1479d688dd8eb77032cb1915eb76e66f97009ddd4d8")
     version("10.01.00", sha256="d58bcbac42d4543b9c1347ae727ddcb301e878538b215726d8a4c7e5771a036f")
+    version("10.00.27.02", sha256="f26af5af3fb13cdfac15a6fe3913fcc615cb0dcc9c6bcce05063f9be67e9706d")
     version("10.00.25", sha256="8394b935b55827cc88641ef264dd72a34bd68b544146317d45381cb1110eadf9") 
     version("10.00.24", sha256="fdee1a6e7af5ed28d164d56cc1c82685d197e94f89d2e8d5f5445eee07ecefb4")
     version("10.00.23", sha256="81cfc81c2493a731d783ecfd1c45c1e0e3519437ad065f74e0a9037dd127bafb")

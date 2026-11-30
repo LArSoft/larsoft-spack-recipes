@@ -32,6 +32,7 @@ class Larg4(CMakePackage, FnalGithubPackage):
     version("10.20.02", sha256="7676ea6dc91596eab29e5de56a66c506fdac79b4f9828e7bcae63d582fc9a499")
     version("10.20.01", sha256="4bf1ad16dbb23d1846e6e93bf305b8f29ef55cf43573f870c7070292b0cc7af3")
     version("10.20.00", sha256="e0a3298d9ef9083c0b9c6963da0901d843540d6826a5d18ddd85f06d326f93f1")
+    version("10.01.03", sha256="5a6aa1a26664905d6c467fc9b37cd62d1013ac6d5e66cc395a8aeecb63aea7d2")
     version("10.01.01", sha256="7342df284cc1077ad6b0558f1d9ea9af5a57086931df3daa5be4c3b8349808b5")
     version("10.01.00", sha256="0489eae228ceaf4e83e03ff79af2f47d2b173ea85d1d1cacb2e0532dcc693475")
     version("10.00.15", sha256="7d7869f7f1fefa5d7d19abacd5e2e17d58cbbc38ca026c5a7cbf8e0a3af1d329")
