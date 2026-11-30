@@ -160,9 +160,9 @@ class Larrecodnn(CMakePackage, FnalGithubPackage):
                 self.spec["py-torch"].prefix, self.spec["python"].version.up_to(2))
                 ]
         if "^grpc" in self.spec:
-            prefixes.append(self.spec("grpc").prefix)
+            prefixes.append(self.spec["grpc"].prefix)
         if "^protobuf" in self.spec:
-            prefixes.append(self.spec("protobuf").prefix)
+            prefixes.append(self.spec["protobuf"].prefix)
         return prefixes
 
     def setup_build_environment(self, env):
