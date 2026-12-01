@@ -99,7 +99,7 @@ class Larrecodnn(CMakePackage, FnalGithubPackage):
 
     def patch(self):
         filter_file("LANGUAGES CXX", "LANGUAGES CXX C", "CMakeLists.txt")
-        with when('+tensorflow'):
+        if '+tensorflow' in self.spec:
             filter_file("find_package\(TensorFlow 2.6.0 QUIET EXPORT\)",
                     'list(APPEND CMAKE_FIND_LIBRARY_SUFFIXES ".so.2")\nfind_package(TensorFlow 2.6.0 REQUIRED EXPORT)',
                     "CMakeLists.txt"
@@ -112,7 +112,7 @@ class Larrecodnn(CMakePackage, FnalGithubPackage):
                         "{},",
                         "larrecodnn/ImagePatternAlgs/Tensorflow/TF/tf_graph.cc",
                         )
-        with when('~tensorflow'):
+        if '~tensorflow' in self.spec:
             filter_file("find_package\(TensorFlow 2.6.0 QUIET EXPORT\)",
                     '#find_package(TensorFlow 2.6.0 QUIET EXPORT)',
                     "CMakeLists.txt"
@@ -140,7 +140,15 @@ class Larrecodnn(CMakePackage, FnalGithubPackage):
                       'larrecodnn/NuGraph/CMakeLists.txt']:
                 filter_file("gRPC::grpc", "", f)
                 filter_file("# Should be a transitive \(INTERFACE\) dependency of TritonClient::grpcclient", "", f)
-
+            filter_file("find_package\(gRPC REQUIRED EXPORT\)",
+                        "find_package(gRPC QUIET EXPORT)",
+                        "CMakeLists.txt"
+                        )
+        if "^protobuf" not in self.spec:
+            filter_file("find_package\(Protobuf REQUIRED EXPORT\)",
+                        "find_package(Protobuf QUITE EXPORT)",
+                        "CMakeLists.txt"
+                        )
 
 
     @cmake_preset
@@ -171,7 +179,7 @@ class Larrecodnn(CMakePackage, FnalGithubPackage):
 
     def setup_build_environment(self, env):
         env.set("TRITON_DIR", self.spec["triton"].prefix.lib)
-        with when("+tensorflow"):
+        if "+tensorflow" in self.spec:
             env.set("TENSORFLOW_DIR",
                     join_path(
                         self.spec["py-tensorflow"].prefix.lib,
@@ -204,7 +212,7 @@ class Larrecodnn(CMakePackage, FnalGithubPackage):
         env.prepend_path("FHICL_FILE_PATH", self.prefix.job)
         env.prepend_path("FW_SEARCH_PATH", self.prefix.config_data)
         env.set("TRITON_DIR", self.spec["triton"].prefix.lib)
-        with when("+tensorflow"):
+        if "+tensorflow" in self.spec:
             env.set("TENSORFLOW_DIR",
                     join_path(
                         self.spec["py-tensorflow"].prefix.lib,

@@ -78,7 +78,7 @@ class Larsimdnn(CMakePackage, FnalGithubPackage):
     depends_on("py-tensorflow", when="+tensorflow")
 
     def patch(self):
-        with when('+tensorflow'):
+        if '+tensorflow' in self.spec:
             filter_file('#include "tensorflow/cc/saved_model/tag_constants.h"',
                         '#include "tensorflow/cc/saved_model/bundle_v2.h"\n#include "tensorflow/cc/saved_model/constants.h"\n#include "tensorflow/cc/saved_model/loader.h"',
                         "larsimdnn/PhotonPropagation/TFLoaderTools/TFLoader.h",
@@ -87,7 +87,7 @@ class Larsimdnn(CMakePackage, FnalGithubPackage):
                         "{},",
                         "larsimdnn/PhotonPropagation/TFLoaderTools/TFLoaderMLP_tool.cc",
                         )
-        with when('~tensorflow'):
+        if '~tensorflow' in self.spec:
             filter_file("find_package\(TensorFlow 2.6.0 QUIET EXPORT\)",
                     '#find_package(TensorFlow 2.6.0 QUIET EXPORT)',
                     "CMakeLists.txt"
@@ -99,7 +99,7 @@ class Larsimdnn(CMakePackage, FnalGithubPackage):
         return [self.define_from_variant("CMAKE_CXX_STANDARD", "cxxstd")]
 
     def setup_build_environment(self, env):
-        with when("+tensorflow"):
+        if "+tensorflow" in self.spec:
             env.set("TENSORFLOW_DIR",
                     join_path(self.spec["py-tensorflow"].prefix.lib,
                     "python%s/site-packages/tensorflow" % self.spec["python"].version.up_to(2),)
