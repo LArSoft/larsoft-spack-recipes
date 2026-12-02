@@ -87,11 +87,6 @@ class Larsimdnn(CMakePackage, FnalGithubPackage):
                         "{},",
                         "larsimdnn/PhotonPropagation/TFLoaderTools/TFLoaderMLP_tool.cc",
                         )
-        if '~tensorflow' in self.spec:
-            filter_file("find_package\(TensorFlow 2.6.0 QUIET EXPORT\)",
-                    '#find_package(TensorFlow 2.6.0 QUIET EXPORT)',
-                    "CMakeLists.txt"
-                    )
 
 
     @cmake_preset

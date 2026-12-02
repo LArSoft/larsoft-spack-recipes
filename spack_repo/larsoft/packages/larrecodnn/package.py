@@ -112,11 +112,6 @@ class Larrecodnn(CMakePackage, FnalGithubPackage):
                         "{},",
                         "larrecodnn/ImagePatternAlgs/Tensorflow/TF/tf_graph.cc",
                         )
-        if '~tensorflow' in self.spec:
-            filter_file("find_package\(TensorFlow 2.6.0 QUIET EXPORT\)",
-                    '#find_package(TensorFlow 2.6.0 QUIET EXPORT)',
-                    "CMakeLists.txt"
-                    )
 
         #Take TorchScatter out of all link lists
         filter_file("TorchScatter::TorchScatter",
