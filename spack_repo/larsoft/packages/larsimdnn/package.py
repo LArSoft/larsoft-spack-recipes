@@ -68,7 +68,7 @@ class Larsimdnn(CMakePackage, FnalGithubPackage):
     depends_on("cetmodules", type="build")
     depends_on("larfinder", type="build")
 
-    depends_on("eigen@3")
+    depends_on("eigen")
     depends_on("larcorealg")
     depends_on("larcoreobj")
     depends_on("larcore")
@@ -77,39 +77,51 @@ class Larsimdnn(CMakePackage, FnalGithubPackage):
     depends_on("larsim")
     depends_on("py-tensorflow", when="+tensorflow")
 
+    @when("+tensorflow")
     def patch(self):
-        if '+tensorflow' in self.spec:
-            filter_file('#include "tensorflow/cc/saved_model/tag_constants.h"',
-                        '#include "tensorflow/cc/saved_model/bundle_v2.h"\n#include "tensorflow/cc/saved_model/constants.h"\n#include "tensorflow/cc/saved_model/loader.h"',
-                        "larsimdnn/PhotonPropagation/TFLoaderTools/TFLoader.h",
-                        )
-            filter_file("{tensorflow::kSavedModelTagServe},",
-                        "{},",
-                        "larsimdnn/PhotonPropagation/TFLoaderTools/TFLoaderMLP_tool.cc",
-                        )
-
+        filter_file("find_package\(TensorFlow 2.6.0 QUIET EXPORT\)",
+                   'list(APPEND CMAKE_FIND_LIBRARY_SUFFIXES ".so.2")\nfind_package(TensorFlow 2.6.0 REQUIRED EXPORT)',
+                   "CMakeLists.txt"
+                   )
+        filter_file('#include "tensorflow/cc/saved_model/tag_constants.h"',
+                    '#include "tensorflow/cc/saved_model/bundle_v2.h"\n#include "tensorflow/cc/saved_model/constants.h"\n#include "tensorflow/cc/saved_model/loader.h"',
+                    "larsimdnn/PhotonPropagation/TFLoaderTools/TFLoader.h",
+                    )
+        filter_file("{tensorflow::kSavedModelTagServe},",
+                    "{},",
+                    "larsimdnn/PhotonPropagation/TFLoaderTools/TFLoaderMLP_tool.cc",
+                    )
 
     @cmake_preset
     def cmake_args(self):
         return [self.define_from_variant("CMAKE_CXX_STANDARD", "cxxstd")]
 
+    @property
+    def cmake_prefix_paths(self):
+        prefixes=[self.prefix]
+        if "^grpc" in self.spec:
+            prefixes.append(self.spec["grpc"].prefix)
+        if "^protobuf" in self.spec:
+            prefixes.append(self.spec["protobuf"].prefix)
+        return prefixes
+
+    @when("+tensorflow")
     def setup_build_environment(self, env):
-        if "+tensorflow" in self.spec:
-            env.set("TENSORFLOW_DIR",
-                    join_path(self.spec["py-tensorflow"].prefix.lib,
-                    "python%s/site-packages/tensorflow" % self.spec["python"].version.up_to(2),)
-                    + ";" +
-                    join_path(self.spec["py-tensorflow"].prefix.lib64,
-                    "python%s/site-packages/tensorflow" % self.spec["python"].version.up_to(2),)
-            )
-            env.set(
-                "TENSORFLOW_INC",
+        env.set("TENSORFLOW_DIR",
                 join_path(self.spec["py-tensorflow"].prefix.lib,
-                    "python%s/site-packages/tensorflow/include" % self.spec["python"].version.up_to(2),)
+                "python%s/site-packages/tensorflow" % self.spec["python"].version.up_to(2),)
                 + ";" +
                 join_path(self.spec["py-tensorflow"].prefix.lib64,
-                    "python%s/site-packages/tensorflow/include" % self.spec["python"].version.up_to(2),)
-            )
+                "python%s/site-packages/tensorflow" % self.spec["python"].version.up_to(2),)
+        )
+        env.set(
+            "TENSORFLOW_INC",
+            join_path(self.spec["py-tensorflow"].prefix.lib,
+                "python%s/site-packages/tensorflow/include" % self.spec["python"].version.up_to(2),)
+            + ";" +
+            join_path(self.spec["py-tensorflow"].prefix.lib64,
+                "python%s/site-packages/tensorflow/include" % self.spec["python"].version.up_to(2),)
+        )
 
     @sanitize_paths
     def setup_run_environment(self, env):
