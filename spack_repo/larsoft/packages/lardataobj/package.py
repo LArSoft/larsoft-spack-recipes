@@ -17,6 +17,7 @@ class Lardataobj(CMakePackage, FnalGithubPackage):
     git = "https://github.com/%s" % repo
     version_patterns = ["v09_00_00", "09.18.00"]
 
+    version("11.00.01", sha256="de414bf51593b440dfd04019e4c90cbcbd342c93581ed014dfcde4fc9e5d25e0")
     version("11.00.00", sha256="ecc961f05c392420f5a149f345bd17d6305d1ea57559e265270a860b038f6eef")
     version("10.06.00", sha256="6f186b05530ff9eab3ae76da0bed61db8806e95bd57c20c838521100767a4b8d")
     version("10.05.03", sha256="6767ee07875cd234c2c577ed4a9759b2a26931b162f7b2813e5a888060d86a63")

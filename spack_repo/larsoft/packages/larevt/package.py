@@ -17,6 +17,7 @@ class Larevt(CMakePackage, FnalGithubPackage):
     git = "https://github.com/%s" % repo
     version_patterns = ["v09_00_00", "09.10.00"]
 
+    version("11.00.01", sha256="ef5f20031ee4122d677187d994525eb7c08e78734e85db4fb66718e2f521e174")
     version("11.00.00", sha256="79a7f42a9ba1cb67c951a58e083652d4478396f910a9f886930515b4a67fe13a")
     version("10.00.26", sha256="75d3752786b6fb5b4fee5440359b6919762c84e71f044a54db4f30e6a62f612e")
     version("10.00.25", sha256="4fcbb21fc9e161ef6cff2b49c4db2639c47b0c8b69bced1d3b3cdbb93e8e727a")

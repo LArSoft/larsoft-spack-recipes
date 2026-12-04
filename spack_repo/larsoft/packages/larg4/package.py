@@ -17,6 +17,7 @@ class Larg4(CMakePackage, FnalGithubPackage):
     git = "https://github.com/%s" % repo
     version_patterns = ["v09_00_00", "09.18.00"]
 
+    version("11.01.00", sha256="248048b5a6c1342209fa0b8929fcaa748e4f46d1d6b047f65865fcd2778626df")
     version("11.00.00", sha256="2c0871ab2fa27af08ea08f17cc9e5746e96992e48f0b0dbe9404a09ecf855eab")
     version("10.21.00", sha256="cd2335a86cbf1fbc4c94b0f5e33d8808bcf0a92f96d7f1813ee4796e93356142")
     version("10.20.10", sha256="925f7c2f873afece2188d4c479f5043a1eddc4f89b2205f9d37dd20ec17ebb2c")
