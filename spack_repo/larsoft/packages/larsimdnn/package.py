@@ -78,6 +78,7 @@ class Larsimdnn(CMakePackage, FnalGithubPackage):
     depends_on("larsim")
     depends_on("py-tensorflow", when="+tensorflow")
     depends_on("protobuf", when="+tensorflow")
+    depends_on("grpc", when="+tensorflow")
 
     @when("+tensorflow")
     def patch(self):
