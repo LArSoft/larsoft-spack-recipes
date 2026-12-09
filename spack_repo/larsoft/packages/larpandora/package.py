@@ -65,7 +65,7 @@ class Larpandora(CMakePackage, FnalGithubPackage):
     version("develop", branch="develop", get_full_repo=True)
 
     variant("torch", default=True, description="Use LibTorch to build PID+Ivysaurus")
-    cxxstd_variant("17", "20", default="17")
+    cxxstd_variant("17", "20", default="20")
 
     depends_on("c", type="build")
     depends_on("cxx", type="build")

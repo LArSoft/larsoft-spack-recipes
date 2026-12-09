@@ -44,7 +44,7 @@ class Larevt(CMakePackage, FnalGithubPackage):
     version("09.10.03", sha256="3165ae94c7dab00d5e783be9c63a485ebbca435d9d43f0e19d6b822e98a17c3c")
     version("develop", branch="develop", get_full_repo=True)
 
-    cxxstd_variant("17", "20", default="17")
+    cxxstd_variant("17", "20", default="20")
 
     depends_on("c", type="build")
     depends_on("cxx", type="build")

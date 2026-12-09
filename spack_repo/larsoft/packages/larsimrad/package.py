@@ -54,7 +54,7 @@ class Larsimrad(CMakePackage, FnalGithubPackage):
     version("09.09.05", sha256="a1bc6bfbbc375593b1dc018cd6e658d0236e2165f723ea59684aa872a04191be")
     version("develop", branch="develop", get_full_repo=True)
 
-    cxxstd_variant("17", "20", default="17")
+    cxxstd_variant("17", "20", default="20")
 
     depends_on("c", type="build")
     depends_on("cxx", type="build")

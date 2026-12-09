@@ -37,7 +37,7 @@ class Lardataobj(CMakePackage, FnalGithubPackage):
     version("09.18.03", sha256="032a4c48473dc87c204c3aaef4bdf4953599de26cd1642cb51fd6f7692adcb6d")
     version("develop", branch="develop", get_full_repo=True)
 
-    cxxstd_variant("17", "20", default="17")
+    cxxstd_variant("17", "20", default="20")
 
     depends_on("c", type="build")
     depends_on("cxx", type="build")

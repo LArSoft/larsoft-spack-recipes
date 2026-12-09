@@ -56,7 +56,7 @@ class Larsimdnn(CMakePackage, FnalGithubPackage):
     version("09.06.05", sha256="ecd14549917d696332bc05c3b4c23bdf263a99b5e76a3341b19142be5482bbad")
     version("develop", branch="develop", get_full_repo=True)
 
-    cxxstd_variant("17", "20", default="17")
+    cxxstd_variant("17", "20", default="20")
     variant(
         "tensorflow",
         default=True,

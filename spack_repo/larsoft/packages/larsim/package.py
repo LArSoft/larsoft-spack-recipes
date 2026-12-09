@@ -55,7 +55,7 @@ class Larsim(CMakePackage, FnalGithubPackage):
     version("09.43.00", sha256="c8a37c9f98cd3c7059ba3a52d5647411c8dfa83f7227d8e4ec0ed4cb43e701f1")
     version("develop", branch="develop", get_full_repo=True)
 
-    cxxstd_variant("17", "20", default="17")
+    cxxstd_variant("17", "20", default="20")
 
     depends_on("c", type="build")
     depends_on("cxx", type="build")

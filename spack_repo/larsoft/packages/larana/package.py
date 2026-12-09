@@ -53,7 +53,7 @@ class Larana(CMakePackage, FnalGithubPackage):
     version("09.14.19", sha256="ea7de5c605cb92b73746615329a13778c769e8b24e6a04d05df8655e40912a28")
     version("develop", branch="develop", get_full_repo=True)
 
-    cxxstd_variant("17", "20", default="17")
+    cxxstd_variant("17", "20", default="20")
 
     depends_on("cetmodules", type="build")
 

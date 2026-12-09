@@ -50,7 +50,7 @@ class Larpandoracontent(CMakePackage, FnalGithubPackage):
     version("develop", branch="develop", get_full_repo=True)
 
 
-    cxxstd_variant("17", "20", default="17")
+    cxxstd_variant("17", "20", default="20")
 
     variant("monitoring", default=True, description="Enable PandoraMonitoring when building.")
     variant("torch", default=True, description="Use LibTorch to build LArDLContent")

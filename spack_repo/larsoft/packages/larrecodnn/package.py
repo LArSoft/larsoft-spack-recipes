@@ -55,7 +55,7 @@ class Larrecodnn(CMakePackage, FnalGithubPackage):
     version("09.23.00", sha256="cbf64222f14879cda5eaa2adb7ed8c07bef82afd86a3925b31cc1719fd17e236")
     version("develop", branch="develop", get_full_repo=True)
 
-    cxxstd_variant("17", "20", default="17")
+    cxxstd_variant("17", "20", default="20")
     variant(
         "tensorflow",
         default=True,

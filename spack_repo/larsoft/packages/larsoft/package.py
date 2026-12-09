@@ -69,7 +69,7 @@ class Larsoft(CMakePackage, FnalGithubPackage):
     version("09.85.00", sha256="f381eab3d94c092ffed7dcdcb0403ebdfe7b51bb27a33b63a9a7b2108acb003c")
     version("develop", branch="develop", get_full_repo=True)
 
-    cxxstd_variant("17", "20", default="17")
+    cxxstd_variant("17", "20", default="20")
     variant(
         "eventdisplay",
         default=True,

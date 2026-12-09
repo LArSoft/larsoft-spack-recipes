@@ -29,7 +29,7 @@ class Larcorealg(CMakePackage, FnalGithubPackage):
     version("09.13.01", sha256="d339eba110757814c8522a92d421e2ae3aa6842d5088fd0440aa3eb177324e35")
     version("develop", branch="develop", get_full_repo=True)
 
-    cxxstd_variant("17", "20", default="17")
+    cxxstd_variant("17", "20", default="20")
 
     patch("cxx20.patch", when="@:10.00.02 cxxstd=20")
 

@@ -60,7 +60,7 @@ class Larwirecell(CMakePackage, FnalGithubPackage):
     version("09.18.04", sha256="f932e70776681fb75ca39e9e2cc709321ca5689a3bbfc229c1b67921c6e585b9")
     version("develop", branch="develop", get_full_repo=True)
 
-    cxxstd_variant("17", "20", default="17")
+    cxxstd_variant("17", "20", default="20")
 
     patch('v10.00.02.patch', when="@10.00.02")
 
