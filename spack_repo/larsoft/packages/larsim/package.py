@@ -17,6 +17,7 @@ class Larsim(CMakePackage, FnalGithubPackage):
     git = "https://github.com/%s" % repo
     version_patterns = ["v09_00_00", "09.40.01"]
 
+    version("11.01.01", sha256="7bdeff120a96496979d1eef03410ac28e8d8c82ae5857c500e76487550927792")
     version("11.01.00", sha256="cb897297ca081bbcc87062160c846cd24bbb3bbd1844b913ecac1e3dc36a47e6")
     version("11.00.00", sha256="3b8161fa9e005ea6fa9209dc721bd76ad4406a54b966fd628e8e84a4ebe3aaac")
     version("10.24.02", sha256="49b1e9fd27a1092d87dce1c591354a31ec927fa92050f4005ca8be767d88de1c")

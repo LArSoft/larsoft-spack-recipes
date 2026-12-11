@@ -17,6 +17,7 @@ class Larreco(CMakePackage, FnalGithubPackage):
     git = "https://github.com/%s" % repo
     version_patterns = ["v09_00_00", "09.23.09"]
 
+    version("11.00.02", sha256="f2b7db3970bbd3f3950059cb46f5995f37eb619685f5c9a9fa3042fb590d1b74")
     version("11.00.01", sha256="0e92ff311414339b7f6d99ef2bc504c9610941a39f11009883994004d23e6b37")
     version("11.00.00", sha256="62c3fa74b729dcc4241014cdb7bb1abc95199444e869a9885ba71cb56e23876e")
     version("10.08.01", sha256="0a6fcdc18cc9b97913459f48f3aecfbdf9644898ce4c0f0a6a2e3343c904dff4")

@@ -16,6 +16,7 @@ class Larwirecell(CMakePackage, FnalGithubPackage):
     git = "https://github.com/%s" % repo
     version_patterns = ["v09_00_00", "09.18.00"]
 
+    version("11.01.01", sha256="eb9eee36e8bf7f1581b4a2ca9987f4da06e1cc658464dad6f74bb7a3266cda2b")
     version("11.01.00", sha256="2c38548af38bd42fd4f16ebb67f72c3fea7a7841f807c1a1ce6cf4a708436419")
     version("11.00.00", sha256="8fc252eb951bdf3a92062f859e9a20c600b8ca119f7ab8ed782c114d14ab1078")
     version("10.04.09", sha256="6beb579fda0982d8b6b6b04b0647409a5448343160f744e110be67e0f01d17fa")

@@ -16,6 +16,7 @@ class Larsimrad(CMakePackage, FnalGithubPackage):
     git = "https://github.com/%s" % repo
     version_patterns = ["v09_00_00", "09.08.18"]
 
+    version("11.01.00", sha256="827709cd18686118573525fe54d9704631dd80e3b3574f36bce49fd6ae7f5676")
     version("11.00.01", sha256="74906e815941db1167bc88d1b52aaa29a45605381b8a6bd77c17137a2a79be64")
     version("11.00.00", sha256="797467034c5102d152dcbb1d862f0eb84b10d69d39ded0f276b87c62f58c5881")
     version("10.01.16", sha256="7ec441fc57d2fe926a7135eb342511ac6f9ffbf43f1e8996ee64aa7aa4227646")

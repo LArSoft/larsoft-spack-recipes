@@ -18,6 +18,7 @@ class Larsimdnn(CMakePackage, FnalGithubPackage):
     git = "https://github.com/%s" % repo
     version_patterns = ["v09_00_00", "09.05.18"]
 
+    version("11.00.02", sha256="963e36cf64b65e7b8956fe0eae35b8507ba208df519b68240f974c64ae24782f")
     version("11.00.01", sha256="eba8bb6216e6f05fb1f788b7c62692eea91398ef32711cd78d04f575e09fc8ad")
     version("11.00.00", sha256="775b8dc7d57c0d198dcdb865e41909e66f5fd6ab872768c355a7c3974c37054d")
     version("10.02.15", sha256="05d6a63c929125c3f3f5c8e7d7dacf646218043c115be9016b9d857738f2e4df")

@@ -16,6 +16,7 @@ class Lareventdisplay(CMakePackage, FnalGithubPackage):
     git = "https://github.com/%s" % repo
     version_patterns = ["v09_00_00", "09.10.19"]
 
+    version("11.00.02", sha256="dd048ebee2c42c923fb64413552ee0fc145fe47970358f56f937d9036c813782")
     version("11.00.01", sha256="59478c6c7a26c5105a41d338789aad8e82b3df49128aa37f6f92774d56fddbc8")
     version("11.00.00", sha256="fe894666159710293214e941bdc292695712654fb8fc1c23ee4d8820d09c3986")
     version("10.01.17", sha256="b6e4830154020b3927b51e4b824e490f88363dd1c092a448616acba3262bfcdd")

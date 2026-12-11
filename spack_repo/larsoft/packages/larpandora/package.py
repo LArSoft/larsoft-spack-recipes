@@ -17,6 +17,7 @@ class Larpandora(CMakePackage, FnalGithubPackage):
     git = "https://github.com/%s" % repo
     version_patterns = ["v09_00_00", "09.21.20"]
 
+    version("11.01.00", sha256="e528927eb87c89ca7c3df31d0475ca284a140ecab4fd23e70bb9396d5e96f2af")
     version("11.00.01", sha256="679edaa2827b3f7569d1d1bed06ac2a37518964b1dbf12c6e68245c621ecc704")
     version("11.00.00", sha256="96d20007dc596e34224117525de90db8abb53ba48009f3f14c23f83e9ad092b9")
     version("10.09.01", sha256="bdf5e865db8b453361194996425dd1c0a538f01b1ef831c6fbdaf089a635e9f4")

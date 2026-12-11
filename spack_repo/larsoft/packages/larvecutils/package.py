@@ -16,6 +16,7 @@ class Larvecutils(CMakePackage, FnalGithubPackage):
     git = "https://github.com/%s" % repo
     version_patterns = ["v09_00_00"]
 
+    version("11.00.00", sha256="f53e583cfc3c11bab3b00088e6f130323430ebf7d67e9788f45d095f9c26f449")
     version("09.04.04", sha256="727fc4a79c0eeffacf86b4261819efe00b750a6c718e54c3f7926be81c27263f")
     version("09.04.03.01", sha256="9ac920006b8933e3ac93d82c5660796afe59271943f1da88fd7e0d128ce5664b")
     version("09.04.03", sha256="f419f2342366001ee1893ac216515ba0fe66d30fcee0194d5da1ee92b6d274f1")

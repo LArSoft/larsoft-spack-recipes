@@ -17,6 +17,8 @@ class Larana(CMakePackage, FnalGithubPackage):
     git = "https://github.com/%s" % repo
     version_patterns = ["v09_00_00", "09.14.19"]
 
+    version("11.00.02", sha256="c5a1ca08f64e6bfa3921a6a020b88976f1d09a8487b4578b24b76362ef2e7e73")
+    version("11.00.01", sha256="b459cd7caf7d50c65eafbea5f43441d0d1eafe451f68639af6020348be72e849")
     version("11.00.00", sha256="dbcd2bb63c9b8d69e2b3399789bbbdaab34a91ba5e19282bd68c07f878d68b4b")
     version("10.05.01", sha256="9873594e2dbbf61aa43df0a7c336b9670eb105dc5991fe0d971dc838824e9884")
     version("10.05.00", sha256="cea31af0d7b85c885f23c481544bbb61f4f529346c593bcb8083f8c1c5c05096")

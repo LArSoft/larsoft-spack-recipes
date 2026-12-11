@@ -18,6 +18,7 @@ class Larsoft(CMakePackage, FnalGithubPackage):
     homepage = "https://larsoft.org"
     version_patterns = ["09.85.00"]
 
+    version("11.02.00", sha256="57f420310b02564b791e6ea996709880a3511234b8a67a3734df5b8901751416")
     version("11.01.00", sha256="4bb920e2b6a17ff5cffbd7ca3c2244c0bc98a205966aebeb6e9c27525fc80f6c")
     version("11.00.00", sha256="439086406e004d3d7bfd8df85d162028fca65c0af4915c3703252173f51a4aed")
     version("10.32.00", sha256="cc4af129b93a42cb9bd36a426f250c809330a7ed8df0471148af5bcba6e9f827")
